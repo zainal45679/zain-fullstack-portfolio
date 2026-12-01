@@ -212,102 +212,88 @@ const StoryExperience = () => {
           }}
         ></motion.div>
         
-        {/* Experience 0 - Left */}
-        <motion.div 
-          className="timeline-row left"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={rowVariants}
-        >
-          <motion.div className="timeline-content" variants={cardVariantsLeft}>
-            <div className="timeline-date">Jun 2026 – Present</div>
-            <div className="timeline-title">Full Stack Developer</div>
-            <div className="timeline-company">Urbanhub Innovations</div>
-            <div className="timeline-desc">Building robust full-stack apps with Laravel, React, and Inertia.js. Designing responsive UIs using Tailwind & Shadcn, backed by SQL databases.</div>
-            <div className="timeline-tools">
-              <span className="timeline-tool-badge">React (TS)</span>
-              <span className="timeline-tool-badge">Laravel 11</span>
-              <span className="timeline-tool-badge">Inertia.js</span>
-              <span className="timeline-tool-badge">Tailwind CSS</span>
-              <span className="timeline-tool-badge">Shadcn UI</span>
-              <span className="timeline-tool-badge">Vite</span>
-              <span className="timeline-tool-badge">MySQL / PostgreSQL</span>
-            </div>
-          </motion.div>
-          <motion.div className="timeline-dot-center" ref={firstDotRef} variants={dotVariants}></motion.div>
-          <div className="timeline-empty"></div>
-        </motion.div>
+        {[
+          {
+            side: "left",
+            date: "Oct 2025 – Nov 2026",
+            title: "AI Powered Full-Stack Developer",
+            company: "Urbanhub Innovations",
+            desc: "Owned Cue Eats, an end-to-end restaurant management platform, as sole developer across architecture and delivery. Contributed to Cue FMS, client web apps, LLM integration, prompt engineering, and AI-driven automation.",
+            tools: ["React.js", "Laravel", "Inertia.js", "Node.js", "MySQL", "LLM Integration", "Prompt Engineering"],
+          },
+          {
+            side: "right",
+            date: "Apr 2025 – Oct 2025",
+            title: "MERN Stack Developer Intern",
+            company: "Urbanhub Innovations",
+            desc: "Developed full-stack applications with the MERN Stack and Next.js, building responsive React.js interfaces and Node.js/Express.js REST APIs. Designed MongoDB databases and implemented JWT/OAuth authentication.",
+            tools: ["MongoDB", "Express.js", "React.js", "Node.js", "Next.js", "JWT / OAuth"],
+          },
+          {
+            side: "left",
+            date: "Jan 2025 – Apr 2025",
+            title: "Freelance Full-Stack Developer",
+            company: "Self-Employed",
+            desc: "Delivered 3–4 responsive client websites and web applications using the MERN Stack and Next.js, including e-commerce product listings and custom shopping carts.",
+            tools: ["Next.js", "React.js", "Node.js", "MongoDB"],
+          },
+          {
+            side: "right",
+            date: "Jan 2025 – Jun 2025",
+            title: "Data Science Intern",
+            company: "Datamites",
+            desc: "Performed data analysis, cleaning, and visualization using Python on real-world datasets.",
+            tools: ["Python", "Pandas", "Data Analysis"],
+          },
+        ].map((exp, idx, arr) => {
+          const isLeft = exp.side === "left";
+          const dotRef = idx === 0 ? firstDotRef : idx === arr.length - 1 ? lastDotRef : undefined;
+          const content = (
+            <motion.div
+              className="timeline-content"
+              variants={isLeft ? cardVariantsLeft : cardVariantsRight}
+            >
+              <div className="timeline-date">{exp.date}</div>
+              <div className="timeline-title">{exp.title}</div>
+              <div className="timeline-company">{exp.company}</div>
+              <div className="timeline-desc">{exp.desc}</div>
+              <div className="timeline-tools">
+                {exp.tools.map((tool) => (
+                  <span key={tool} className="timeline-tool-badge">{tool}</span>
+                ))}
+              </div>
+            </motion.div>
+          );
+          const dot = (
+            <motion.div className="timeline-dot-center" ref={dotRef} variants={dotVariants}></motion.div>
+          );
+          const empty = <div className="timeline-empty"></div>;
 
-        {/* Experience 1 - Right */}
-        <motion.div 
-          className="timeline-row right"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={rowVariants}
-        >
-          <div className="timeline-empty"></div>
-          <motion.div className="timeline-dot-center" variants={dotVariants}></motion.div>
-          <motion.div className="timeline-content" variants={cardVariantsRight}>
-            <div className="timeline-date">Jan 2026 – Jun 2026</div>
-            <div className="timeline-title">MERN Stack Intern</div>
-            <div className="timeline-company">Urbanhub Innovations</div>
-            <div className="timeline-desc">Developed full-stack web applications using MERN Stack. Built RESTful APIs, implemented OAuth authentication, and optimized MongoDB databases.</div>
-            <div className="timeline-tools">
-              <span className="timeline-tool-badge">MongoDB</span>
-              <span className="timeline-tool-badge">Express.js</span>
-              <span className="timeline-tool-badge">React</span>
-              <span className="timeline-tool-badge">Node.js</span>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Experience 2 - Left */}
-        <motion.div 
-          className="timeline-row left"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={rowVariants}
-        >
-          <motion.div className="timeline-content" variants={cardVariantsLeft}>
-            <div className="timeline-date">Jul 2025 – Dec 2025</div>
-            <div className="timeline-title">Freelance Full Stack</div>
-            <div className="timeline-company">Self-Employed</div>
-            <div className="timeline-desc">Developed multiple robust web applications for diverse clients. Built optimized business websites and core e-commerce platforms.</div>
-            <div className="timeline-tools">
-              <span className="timeline-tool-badge">Next.js</span>
-              <span className="timeline-tool-badge">Tailwind CSS</span>
-              <span className="timeline-tool-badge">Stripe</span>
-            </div>
-          </motion.div>
-          <motion.div className="timeline-dot-center" variants={dotVariants}></motion.div>
-          <div className="timeline-empty"></div>
-        </motion.div>
-
-        {/* Experience 3 - Right */}
-        <motion.div 
-          className="timeline-row right"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={rowVariants}
-        >
-          <div className="timeline-empty"></div>
-          <motion.div className="timeline-dot-center" ref={lastDotRef} variants={dotVariants}></motion.div>
-          <motion.div className="timeline-content" variants={cardVariantsRight}>
-            <div className="timeline-date">Jan 2025 – Jun 2025</div>
-            <div className="timeline-title">Data Science Intern</div>
-            <div className="timeline-company">Datamites</div>
-            <div className="timeline-desc">Performed data analysis, cleaning, and visualization using Python on real-world datasets.</div>
-            <div className="timeline-tools">
-              <span className="timeline-tool-badge">Python</span>
-              <span className="timeline-tool-badge">Pandas</span>
-              <span className="timeline-tool-badge">Data Analysis</span>
-            </div>
-          </motion.div>
-        </motion.div>
+          return (
+            <motion.div
+              key={`${exp.title}-${exp.date}`}
+              className={`timeline-row ${exp.side}`}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
+              variants={rowVariants}
+            >
+              {isLeft ? (
+                <>
+                  {content}
+                  {dot}
+                  {empty}
+                </>
+              ) : (
+                <>
+                  {empty}
+                  {dot}
+                  {content}
+                </>
+              )}
+            </motion.div>
+          );
+        })}
 
       </div>
     </div>

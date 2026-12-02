@@ -1,26 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import ProjectVideoPlayer from '@/components/ProjectVideoPlayer';
 
 export default function ZtitchProject() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (videoRef.current) {
-        const playPromise = videoRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(error => {
-            if (error.name !== 'AbortError') {
-              console.error("Video play failed:", error);
-            }
-          });
-        }
-      }
-    }, 500);
-    return () => clearTimeout(timer);
-  }, []);
   return (
     <div className="project-page-wrapper">
       
@@ -68,19 +51,7 @@ export default function ZtitchProject() {
           </div>
         </div>
         {/* Right Column (Video) */}
-        <div className="project-right-col">
-          <div className="project-video-wrapper">
-            <video 
-              ref={videoRef}
-              loop 
-              muted 
-              playsInline 
-              className="project-video"
-            >
-              <source src="/images/projects/ztitch-vid.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
+        <ProjectVideoPlayer videoSrc="/images/projects/ztitch-vid.mp4" />
         
       </div>
     </div>

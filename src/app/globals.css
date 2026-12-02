@@ -26,7 +26,7 @@
 
 html, body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   font-family: var(--font-main);
   background-color: var(--background);
@@ -395,12 +395,77 @@ p {
   line-height: 1.6;
 }
 
+.projects-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.projects-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projects-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
+}
+
+.projects-nav-btn:hover:not(:disabled) {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.projects-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .about-images-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
   gap: 20px;
-  margin-top: 40px;
+  margin-top: 24px;
   margin-bottom: 60px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0.06);
+}
+
+.about-images-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.about-images-grid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+}
+
+.about-images-grid::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+}
+
+.about-images-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-orange);
 }
 
 .about-img-card {
@@ -410,6 +475,7 @@ p {
   overflow: hidden;
   position: relative;
   cursor: pointer;
+  scroll-snap-align: start;
 }
 .about-img-card img {
   width: 100%;
@@ -1123,8 +1189,14 @@ p {
     font-size: 0.95rem;
   }
   .about-images-grid {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
     grid-template-columns: 1fr;
     gap: 12px;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    margin-top: 0;
   }
   .about-img-card {
     height: 180px; /* Much smaller cards on mobile */
@@ -1452,8 +1524,7 @@ p {
 .project-page-wrapper {
   background-color: #050505;
   color: #fff;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   padding: 40px 48px;
   display: flex;
   flex-direction: column;
@@ -1461,35 +1532,62 @@ p {
 
 .project-page-grid {
   display: grid;
-  grid-template-columns: 1fr 2.5fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   gap: 40px;
   flex: 1;
-  min-height: 0;
-  align-items: stretch;
+  align-items: start;
 }
 
 .project-left-col {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  overflow-y: auto;
   padding-right: 16px;
 }
 
 .project-right-col {
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  position: sticky;
+  top: 40px;
 }
 
 .project-video-wrapper {
+  position: relative;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.05);
   background-color: #0a0a0a;
   width: 100%;
   height: auto;
+}
+
+.project-tilt-btn {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-tilt-btn.active {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #fff;
 }
 
 .project-video {
@@ -1502,17 +1600,21 @@ p {
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
   .project-page-wrapper {
-    padding: 24px 20px;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 24px 20px 40px 20px;
   }
   
   .project-page-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 28px;
     align-items: flex-start;
   }
   
   .project-left-col {
     padding-right: 0;
+    overflow-y: visible;
   }
 
   /* Make all text scale down on mobile within project details */
@@ -1529,14 +1631,45 @@ p {
     font-size: 0.85rem !important;
     line-height: 1.5 !important;
   }
-  .project-page-wrapper a {
+  .project-page-wrapper > div:first-child a {
+    font-size: 0.8rem !important;
+    padding: 0 !important;
+  }
+  .project-left-col a {
     font-size: 0.8rem !important;
     padding: 8px 16px !important;
   }
   
-  /* Hide the video on mobile */
+  /* Show video normally by default on mobile, with option to tilt 90deg */
   .project-right-col {
-    display: none !important;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+
+  .project-tilt-btn {
+    display: inline-flex;
+  }
+
+  .project-video-wrapper.tilted {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 10 / 16;
+    container-type: size;
+    overflow: hidden;
+  }
+
+  .project-video-wrapper.tilted .project-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+    object-fit: contain;
   }
 }
 

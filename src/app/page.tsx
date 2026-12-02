@@ -350,6 +350,30 @@ export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const projectsTrackRef = useRef<HTMLDivElement>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const updateProjectScrollState = () => {
+    const el = projectsTrackRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 4);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateProjectScrollState();
+    window.addEventListener('resize', updateProjectScrollState);
+    return () => window.removeEventListener('resize', updateProjectScrollState);
+  }, []);
+
+  const slideProjects = (direction: -1 | 1) => {
+    const el = projectsTrackRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('.about-img-card') as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 20 : el.clientWidth / 3;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const updateMousePosition = (e: MouseEvent) => {
@@ -620,8 +644,40 @@ export default function Home() {
             </motion.div>
           </div>
           
-          <div className="projects-heading hide-on-mobile" id="projects">
-            Selected Projects
+          <div className="projects-header-row hide-on-mobile" id="projects">
+            <div className="projects-heading" style={{ marginBottom: 0 }}>
+              Selected Projects
+            </div>
+            <div className="projects-carousel-controls">
+              <button
+                type="button"
+                aria-label="Previous projects"
+                className="projects-nav-btn"
+                onClick={() => slideProjects(-1)}
+                disabled={!canScrollPrev}
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="Next projects"
+                className="projects-nav-btn"
+                onClick={() => slideProjects(1)}
+                disabled={!canScrollNext}
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
           
           <motion.div 
@@ -638,81 +694,74 @@ export default function Home() {
             <div>(CQ® — 02)</div>
             <div>©2026</div>
           </motion.div>
-          <div className="about-images-grid">
-            <motion.div 
-              className="about-img-card" 
-              onMouseEnter={() => setIsHovering(true)} 
-              onMouseLeave={() => setIsHovering(false)}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
-            >
-              <img src="/images/projects/optical-1.jpg" alt="Project 1" />
-              <img src="/images/projects/hover-1.jpg" alt="Project 1 Hover" className="hover-img" />
-              <Link href="/projects/opticals" className="project-overlay">
-                <div className="project-top-row">
-                  <div className="project-title">CHASMA OPTICALS</div>
-                  <div className="project-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
+          <div
+            className="about-images-grid"
+            ref={projectsTrackRef}
+            onScroll={updateProjectScrollState}
+          >
+            {[
+              {
+                title: "CUE EATS",
+                href: "/projects/cue-eats",
+                image: "/images/projects/cue-eats.jpg",
+                hoverImage: "/images/projects/cue-eats-hover.jpg",
+                desc: "End-to-end restaurant management platform built with Laravel, Inertia.js, React, and MySQL featuring RBAC, purchasing, and inventory.",
+              },
+              {
+                title: "FIELDMATE",
+                href: "/projects/fieldmate",
+                image: "/images/projects/fieldmate.jpg",
+                hoverImage: "/images/projects/fieldmate-hover.jpg",
+                desc: "Sales force management platform with 4 role-based portals, GPS-stamped visit logging, order automation, and target analytics.",
+              },
+              {
+                title: "CHASMA OPTICALS",
+                href: "/projects/opticals",
+                image: "/images/projects/optical-1.jpg",
+                hoverImage: "/images/projects/hover-1.jpg",
+                desc: "A full-stack ecommerce platform for eyewear, featuring virtual try-ons and inventory management.",
+              },
+              {
+                title: "ZTITCH ECOMMERCE",
+                href: "/projects/ztitch",
+                image: "/images/projects/ztitch.jpg",
+                hoverImage: "/images/projects/hover-2.jpg",
+                desc: "A custom tailoring ecommerce solution with detailed measurement configurations and dynamic cart.",
+              },
+              {
+                title: "BRANDING",
+                href: "/projects/branding",
+                image: "/images/projects/thumbnail-1.jpg",
+                hoverImage: "/images/projects/gallery1.jpg",
+                desc: "Complete A-Z brand identity design including logo conceptualization, letterheads, and brand guidelines.",
+              },
+            ].map((project, idx) => (
+              <motion.div
+                key={project.href}
+                className="about-img-card"
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: Math.min(idx, 2) * 0.15 }}
+              >
+                <img src={project.image} alt={project.title} />
+                <img src={project.hoverImage} alt={`${project.title} Hover`} className="hover-img" />
+                <Link href={project.href} className="project-overlay">
+                  <div className="project-top-row">
+                    <div className="project-title">{project.title}</div>
+                    <div className="project-arrow">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
                   </div>
-                </div>
-                <div className="project-desc">A full-stack ecommerce platform for eyewear, featuring virtual try-ons and inventory management.</div>
-              </Link>
-            </motion.div>
-
-            <motion.div 
-              className="about-img-card" 
-              onMouseEnter={() => setIsHovering(true)} 
-              onMouseLeave={() => setIsHovering(false)}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-            >
-              <img src="/images/projects/ztitch.jpg" alt="Project 2" />
-              <img src="/images/projects/hover-2.jpg" alt="Project 2 Hover" className="hover-img" />
-              <Link href="/projects/ztitch" className="project-overlay">
-                <div className="project-top-row">
-                  <div className="project-title">ZTITCH ECOMMERCE</div>
-                  <div className="project-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </div>
-                </div>
-                <div className="project-desc">A custom tailoring ecommerce solution with detailed measurement configurations and dynamic cart.</div>
-              </Link>
-            </motion.div>
-
-            <motion.div 
-              className="about-img-card" 
-              onMouseEnter={() => setIsHovering(true)} 
-              onMouseLeave={() => setIsHovering(false)}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <img src="/images/projects/thumbnail-1.jpg" alt="Project 3" />
-              <img src="/images/projects/gallery1.jpg" alt="Project 3 Hover" className="hover-img" />
-              <Link href="/projects/branding" className="project-overlay">
-                <div className="project-top-row">
-                  <div className="project-title">BRANDING</div>
-                  <div className="project-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </div>
-                </div>
-                <div className="project-desc">Complete A-Z brand identity design including logo conceptualization, letterheads, and brand guidelines.</div>
-              </Link>
-            </motion.div>
+                  <div className="project-desc">{project.desc}</div>
+                </Link>
+              </motion.div>
+            ))}
           </div>
           
           {/* Scrolling Marquees */}

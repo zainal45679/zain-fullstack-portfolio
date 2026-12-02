@@ -33,7 +33,7 @@ export default function ProjectShowcaseLayout({
   return (
     <div className="project-page-wrapper">
       {/* Header Row */}
-      <div style={{ marginBottom: '24px' }}>
+      <div className="project-header-row" style={{ marginBottom: '20px' }}>
         <Link
           href="/#projects"
           style={{
@@ -44,7 +44,7 @@ export default function ProjectShowcaseLayout({
             textDecoration: 'none',
             fontWeight: 600,
             fontSize: '0.9rem',
-            marginBottom: '16px',
+            marginBottom: '12px',
           }}
         >
           ← Back to Portfolio
@@ -57,20 +57,20 @@ export default function ProjectShowcaseLayout({
       <div className="project-page-grid">
         {/* Left Column (Content) */}
         <div className="project-left-col">
-          <div>
-            <p style={{ fontSize: '0.95rem', color: '#aaa', margin: 0, lineHeight: 1.6 }}>{summary}</p>
+          <div style={{ flexShrink: 0 }}>
+            <p style={{ fontSize: '0.92rem', color: '#aaa', margin: 0, lineHeight: 1.55 }}>{summary}</p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', flexShrink: 0 }}>
             {techStack.map((tech) => (
               <span
                 key={tech}
                 style={{
-                  padding: '6px 12px',
+                  padding: '5px 11px',
                   backgroundColor: '#161616',
                   border: '1px solid rgba(255,255,255,0.08)',
                   borderRadius: '999px',
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   fontWeight: 600,
                   color: '#ddd',
                 }}
@@ -80,30 +80,9 @@ export default function ProjectShowcaseLayout({
             ))}
           </div>
 
-          <div
-            style={{
-              padding: '20px 24px',
-              backgroundColor: '#111',
-              borderRadius: '12px',
-              border: '1px solid rgba(255,255,255,0.05)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-            }}
-          >
-            <h3 style={{ fontSize: '1.1rem', margin: 0 }}>Key Architecture & Features</h3>
-            <ul
-              style={{
-                margin: 0,
-                paddingLeft: '18px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '10px',
-                color: '#aaa',
-                fontSize: '0.88rem',
-                lineHeight: 1.55,
-              }}
-            >
+          <div className="project-highlights-card">
+            <h3 style={{ fontSize: '1.05rem', margin: 0, flexShrink: 0 }}>Key Architecture & Features</h3>
+            <ul className="project-highlights-list">
               {highlights.map((item) => (
                 <li key={item.label}>
                   <strong style={{ color: '#eee' }}>{item.label}:</strong> {item.text}
@@ -114,14 +93,15 @@ export default function ProjectShowcaseLayout({
 
           <div
             style={{
-              padding: '24px',
+              padding: '20px 24px',
               backgroundColor: '#111',
               borderRadius: '12px',
               border: '1px solid rgba(255,255,255,0.05)',
+              flexShrink: 0,
             }}
           >
-            <h3 style={{ fontSize: '1.2rem', margin: 0, marginBottom: '8px' }}>Live Project</h3>
-            <p style={{ color: '#aaa', fontSize: '0.9rem', margin: '0 0 16px 0' }}>{liveCardDesc}</p>
+            <h3 style={{ fontSize: '1.15rem', margin: 0, marginBottom: '6px' }}>Live Project</h3>
+            <p style={{ color: '#aaa', fontSize: '0.88rem', margin: '0 0 14px 0' }}>{liveCardDesc}</p>
             {liveUrl ? (
               <a
                 href={liveUrl}

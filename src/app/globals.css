@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --background: #0a0a0a;
@@ -443,6 +443,7 @@ p {
   margin-top: 24px;
   margin-bottom: 60px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding-bottom: 14px;
@@ -517,9 +518,10 @@ p {
 
 .project-title {
   font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 900;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .project-arrow {
@@ -1193,7 +1195,7 @@ p {
     grid-auto-columns: auto;
     grid-template-columns: 1fr;
     gap: 12px;
-    overflow-x: visible;
+    overflow: visible;
     scroll-snap-type: none;
     padding-bottom: 0;
     margin-top: 0;
@@ -1524,8 +1526,7 @@ p {
 .project-page-wrapper {
   background-color: #050505;
   color: #fff;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   padding: 32px 48px;
   display: flex;
   flex-direction: column;
@@ -1535,31 +1536,30 @@ p {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   gap: 40px;
-  flex: 1;
-  min-height: 0;
   align-items: stretch;
 }
 
 .project-left-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  height: 100%;
-  min-height: 0;
+  gap: 10px;
+  height: 0;
+  min-height: 100%;
   overflow-y: auto;
-  padding-right: 8px;
+  padding-right: 4px;
 }
 
 .project-highlights-card {
-  padding: 18px 20px;
+  position: relative;
+  padding: 14px 18px;
   background-color: #111;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   flex: 1 1 0;
-  min-height: 140px;
+  min-height: 85px;
   overflow: hidden;
 }
 
@@ -1567,6 +1567,7 @@ p {
   margin: 0;
   padding-left: 18px;
   padding-right: 8px;
+  padding-bottom: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1577,7 +1578,51 @@ p {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.project-highlights-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(to top, #111111 30%, rgba(17, 17, 17, 0) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  pointer-events: none;
+}
+
+@keyframes projectPulseDown {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.project-scroll-pulse-arrow {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent-orange);
+  cursor: pointer;
+  animation: projectPulseDown 1.6s ease-in-out infinite;
+}
+
+.project-scroll-pulse-arrow:hover {
+  color: #fff;
 }
 
 .project-highlights-list::-webkit-scrollbar {
@@ -1598,8 +1643,7 @@ p {
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  height: 100%;
-  min-height: 0;
+  height: auto;
 }
 
 .project-video-wrapper {
@@ -1610,7 +1654,6 @@ p {
   background-color: #0a0a0a;
   width: 100%;
   height: auto;
-  max-height: 100%;
 }
 
 .project-tilt-btn {
@@ -1642,8 +1685,6 @@ p {
 .project-video {
   width: 100%;
   height: auto;
-  max-height: calc(100vh - 170px);
-  object-fit: contain;
   display: block;
 }
 
@@ -1664,6 +1705,7 @@ p {
   
   .project-left-col {
     height: auto;
+    min-height: 0;
     padding-right: 0;
     overflow-y: visible;
   }
@@ -1677,6 +1719,12 @@ p {
   .project-highlights-list {
     overflow-y: visible;
     padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .project-highlights-fade,
+  .project-scroll-pulse-arrow {
+    display: none;
   }
 
   /* Make all text scale down on mobile within project details */
@@ -1715,7 +1763,14 @@ p {
     display: inline-flex;
   }
 
+  .project-video-wrapper {
+    height: auto;
+    display: block;
+    background-color: #0a0a0a;
+  }
+
   .project-video {
+    height: auto;
     max-height: none;
   }
 
